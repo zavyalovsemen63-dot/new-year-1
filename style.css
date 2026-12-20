@@ -498,6 +498,9 @@ html[data-theme="light"] .theme-dot {
 
 .agenda { margin-top: clamp(22px, 3.4vw, 36px); }
 
+/* вне сезона (12 января — конец ноября) блок каникул убираем совсем */
+.agenda.is-off { display: none; }
+
 .sec-head {
   display: flex;
   justify-content: space-between;

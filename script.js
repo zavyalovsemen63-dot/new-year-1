@@ -50,6 +50,16 @@
     return { start, end, active: false };
   }
 
+  /* Блок каникул живёт только в свой сезон: с 1 декабря по 11 января.
+     В межсезонье он прячется, чтобы не висело «до начала · 350 дней». */
+  const SEASON_LEAD_DAYS = 28;
+
+  function inSeason(now, h) {
+    const openFrom = new Date(h.start.getTime());
+    openFrom.setDate(openFrom.getDate() - SEASON_LEAD_DAYS);
+    return now >= openFrom && now < h.end;
+  }
+
   function split(ms) {
     const s = Math.max(0, Math.floor(ms / 1000));
     return {
@@ -91,6 +101,7 @@
   const endWord = el('end-word');
   const noteLeft = el('note-left');
   const noteRight = el('note-right');
+  const agendaEl = el('agenda');
   const todayEl = el('today');
   const dialCap = el('dial-cap');
   const holRange = el('hol-range');
@@ -225,8 +236,11 @@
 
     /* --- каникулы --- */
     const h = holidaysFor(now);
+    const season = inSeason(now, h);
     const untilStart = split(h.start - now);
     const untilEnd = split(h.end - now);
+
+    if (agendaEl) agendaEl.classList.toggle('is-off', !season);
 
     startDate.textContent = fmtShort(h.start);
     endDate.textContent = fmtShort(new Date(h.end.getTime() - 1));
