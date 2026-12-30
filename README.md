@@ -3,15 +3,6 @@
 Редакционная вёрстка с обратным отсчётом. Без сборки и зависимостей:
 `index.html`, `style.css`, `script.js`, `quotes.js`.
 
-## Как выложить на GitHub Pages
-
-1. Открыть репозиторий `new-year-countdown` на github.com.
-2. Заменить старые файлы на файлы из этой папки
-   (кнопка **Add file → Upload files**, перетащить, **Commit changes**).
-   Загружать нужно **четыре** файла: `index.html`, `style.css`, `script.js`, `quotes.js`.
-3. Подождать минуту — Pages обновится сам.
-   Если нет: **Settings → Pages** → Source: `Deploy from a branch`, ветка `main`, папка `/ (root)` → **Save**.
-
 ## Режим телевизора
 
 Страница рассчитана на то, чтобы её держали открытой на телевизоре или мониторе
